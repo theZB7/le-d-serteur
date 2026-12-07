@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réviser l’IR 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+/* VOICE everyday: a study companion, calm and precise
+   IDEA a printed revision booklet of the French tax notice: ruled sheets, carmine for the answer, prussian for the rule
+   PICTURE the working tool itself: big flashcard, quiz card, the barème staircase filling with the quotient familial
+   COLOUR white ground, ink #10131a, carmine #c1121f for answers/results, prussian #0b4f8a for rules; night #0f1217
+   TYPE Literata display + Literata text
+   LAYOUT title band with tabs on top; the active tool fills the first screen; calculator = inputs left, live result right; stack below 700px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#dfe2e8,#2a2f3a);--panel:light-dark(#f5f7fa,#171b23);--red:light-dark(#c1121f,#ff5c66);--blue:light-dark(#0b4f8a,#6fb0ff);--blueBg:light-dark(#e8f0f8,#14243a);--redBg:light-dark(#fbeaeb,#3a161a);--ok:light-dark(#1f7a3d,#5fd38a);--okBg:light-dark(#e7f5ec,#13301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:700}
+h2{font-size:24px;font-weight:700;margin-bottom:12px}
+h3{font-size:17px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.top{background:var(--blue);color:#fff;padding:24px max(5vw,16px) 0}
+.top p{margin:6px 0 16px;opacity:.85;max-width:60ch}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:var(--bg);color:var(--blue)}
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+section{display:none}section.on{display:block}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.red{background:var(--red);color:#fff;border-color:var(--red)}
+select,input{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar .grow{flex:1}
+.muted{color:var(--mute);font-size:14px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(20px,4vw,40px)}
+/* flashcards */
+.flash{min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center;cursor:pointer;border-top:6px solid var(--blue)}
+.flash .q{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.25}
+.flash .a{font-size:clamp(18px,2.3vw,22px);color:var(--red);font-weight:600;line-height:1.4;white-space:pre-line}
+.flash .tag{font-size:14px;color:var(--blue);font-weight:600}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:14px 0}
+.prog i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+/* quiz */
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts button{text-align:left;font-weight:400;padding:12px 16px}
+.opts button.good{background:var(--okBg);border-color:var(--ok);font-weight:600}
+.opts button.bad{background:var(--redBg);border-color:var(--red)}
+.exp{border-left:4px solid var(--blue);background:var(--blueBg);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:8px}
+.score{font-size:clamp(48px,8vw,80px);font-weight:700;color:var(--red);line-height:1}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.form label{display:block;font-weight:600;margin:14px 0 4px}
+.form input,.form select{width:100%}
+.form small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.big{font-size:clamp(40px,7vw,68px);font-weight:700;color:var(--red);line-height:1;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
+.kpis div{border-top:2px solid var(--ink);padding-top:6px}
+.kpis b{display:block;font-size:22px;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.tr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.tr .t i{display:block;height:100%;background:var(--blue)}
+.tr .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr.hot .t i{background:var(--red)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0}
+.steps li{padding:8px 0 8px 2.2em;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:1.6em;height:1.6em;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center}
+.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* fiches */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.grid .card{padding:20px}
+.grid ul{margin:0;padding-left:1.1em}
+.grid li{margin:4px 0}
+b.r{color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ans{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.ans input{width:12em}
+.fb{margin-top:16px}
+.fb.ok{color:var(--ok);font-weight:700}
+.fb.ko{color:var(--red);font-weight:700}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:7.5em minmax(0,1fr) 5.5em}nav a{padding:8px 10px;font-size:15px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.prog i,.tr .t i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Réviser l’impôt sur le revenu 2026</h1>
+<p>Situation patrimoniale et fiscale du client : cartes mémoire, quiz, simulateur et exercices corrigés. Barème 2026 sur les revenus de 2025.</p>
+<nav id="nav">
+<a href="#cartes">Cartes</a><a href="#quiz">Quiz</a><a href="#calcul">Simulateur IR</a><a href="#exos">Exercices</a><a href="#fiches">Fiches</a>
+</nav>
+</header>
+<main>
+
+<section id="cartes">
+<div class="bar">
+<select id="fTheme" aria-label="Thème"></select>
+<label class="muted"><input type="checkbox" id="fOnly"> Seulement « à revoir »</label>
+<span class="grow"></span>
+<button id="fShuffle">Mélanger</button>
+<button id="fReset">Remettre à zéro</button>
+</div>
+<div class="card flash" id="fCard" tabindex="0" role="button" aria-live="polite"></div>
+<div class="prog"><i id="fProg"></i></div>
+<p class="muted" id="fStat"></p>
+<div class="row">
+<button id="fPrev">← Précédente</button>
+<button class="red" id="fNo">À revoir</button>
+<button class="main" id="fYes">Je sais ✓</button>
+<button id="fNext">Suivante →</button>
+</div>
+<p class="muted" style="text-align:center">Clique sur la carte (ou appuie sur Espace) pour voir la réponse. Flèches ← → pour naviguer.</p>
+</section>
+
+<section id="quiz">
+<div class="bar">
+<select id="qTheme" aria-label="Thème du quiz"></select>
+<span class="grow"></span>
+<span class="muted" id="qBest"></span>
+<button id="qRestart">Nouveau quiz</button>
+</div>
+<div class="card" id="qBox"></div>
+</section>
+
+<section id="calcul">
+<div class="calc">
+<form class="form card" id="cForm" style="padding:20px">
+<h2>Le foyer</h2>
+<label for="cSit">Situation</label>
+<select id="cSit"><option value="seul">Célibataire, divorcé, veuf</option><option value="couple" selected>Marié ou pacsé</option></select>
+<label for="cKids">Enfants à charge</label>
+<select id="cKids"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+<label for="cS1">Salaires nets imposables, déclarant 1 (€)</label>
+<input id="cS1" type="number" min="0" step="100" value="60000" inputmode="numeric">
+<label for="cS2">Salaires nets imposables, déclarant 2 (€)</label>
+<input id="cS2" type="number" min="0" step="100" value="30000" inputmode="numeric">
+<small>Abattement de 10 % appliqué à chacun (min. 509 €, max. 14 555 €).</small>
+<label for="cF">Loyers bruts en micro-foncier (€)</label>
+<input id="cF" type="number" min="0" max="15000" step="100" value="0" inputmode="numeric">
+<small>Abattement de 30 %, plafond 15 000 €.</small>
+<label for="cPer">Versements PER déductibles (€)</label>
+<input id="cPer" type="number" min="0" step="100" value="0" inputmode="numeric">
+<div class="row" style="justify-content:flex-start"><button type="button" id="cEx1">Exemple du cours</button><button type="button" id="cEx2">Exemple décote</button></div>
+</form>
+<div>
+<p class="muted" style="margin:0">Impôt net à payer</p>
+<div class="big" id="cOut">–</div>
+<div class="kpis" id="cKpi"></div>
+<h3>Le barème : où tombe le quotient familial</h3>
+<div id="cTr"></div>
+<h3 style="margin-top:22px">Le calcul pas à pas</h3>
+<ol class="steps" id="cSteps"></ol>
+<p class="muted">Simplifié : hors parent isolé (case T), réductions et crédits d’impôt.</p>
+</div>
+</div>
+</section>
+
+<section id="exos">
+<div class="bar">
+<select id="eType" aria-label="Type d’exercice">
+<option value="ir">Calcul de l’IR (QF, plafonnement, décote)</option>
+<option value="micro">Régimes micro (BIC, BNC, meublé)</option>
+<option value="rente">Rente viagère à titre onéreux</option>
+<option value="div">Dividendes : PFU ou barème ?</option>
+<option value="pvi">Plus-value immobilière</option>
+</select>
+<span class="grow"></span>
+<span class="muted" id="eScore"></span>
+<button class="main" id="eNew">Nouvel exercice</button>
+</div>
+<div class="card" id="eBox">
+<div id="eQ"></div>
+<form class="ans" id="eForm"><input id="eIn" type="number" step="1" inputmode="numeric" aria-label="Ta réponse en euros" placeholder="Réponse en €"><button class="main">Vérifier</button><button type="button" id="eSol">Voir la correction</button></form>
+<div class="fb" id="eFb"></div>
+<ol class="steps" id="eSteps"></ol>
+</div>
+<p class="muted">Arrondis à l’euro. Une marge de ±3 € est acceptée.</p>
+</section>
+
+<section id="fiches">
+<h2>Les chiffres à connaître</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Règle</th><th>Chiffre</th><th>À retenir</th></tr></thead>
+<tbody id="kTab"></tbody>
+</table></div>
+<h2 style="margin-top:32px">Fiches par thème</h2>
+<div class="grid" id="fGrid"></div>
+</section>
+
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=v=>Math.round(v).toLocaleString('fr-FR')+' €';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('irrev-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('irrev-'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- données ---------- */
+const CARDS=[
+['Revenus','Abattement du micro-BIC pour la vente de marchandises ?','71 %\nsi le CA ne dépasse pas 203 100 €'],
+['Revenus','Abattement du micro-BIC pour les prestations de services ?','50 %\nsi le CA ne dépasse pas 83 600 €'],
+['Revenus','Abattement du micro-BNC (professions libérales) ?','34 %\nsi les recettes ne dépassent pas 83 600 €'],
+['Revenus','Meublé de tourisme non classé : seuil et abattement micro-BIC ?','Seuil 15 000 €, abattement 30 %\n(meublé classé : 50 %)'],
+['Revenus','Que se passe-t-il au-delà de 83 600 € de recettes BNC ?','Régime de la déclaration contrôlée'],
+['Revenus','Seuils du réel simplifié BIC ?','Vente : 203 100 € à 945 000 €\nServices : 83 600 € à 286 000 €\nAu-delà : réel normal'],
+['Revenus','Le chiffre d’affaires d’un artisan est-il son revenu ?','Non : le CA n’est ni le bénéfice ni le revenu disponible.'],
+['Revenus','Location nue / location meublée : quelle catégorie ?','Location nue → revenus fonciers\nLocation meublée → BIC'],
+['Règles IR','Les 5 caractères de l’IR ?','Direct, annuel, global, progressif, personnel'],
+['Règles IR','Les 7 catégories de revenus ?','Traitements et salaires, BIC, BNC, BA, RCM, revenus fonciers, plus-values'],
+['Règles IR','Critères du domicile fiscal en France ?','Foyer ou séjour principal, activité professionnelle principale, centre des intérêts économiques.\nUn seul critère suffit.'],
+['Règles IR','Des concubins font-ils une déclaration commune ?','Non : deux foyers fiscaux distincts.'],
+['Règles IR','Jusqu’à quel âge rattacher un enfant majeur ?','Moins de 21 ans, ou moins de 25 ans s’il est étudiant'],
+['Règles IR','Enfant marié rattaché au foyer : quel avantage ?','Pas de part en plus : abattement de 6 855 € par personne rattachée'],
+['Règles IR','En dessous de quel montant l’impôt n’est-il pas recouvré ?','61 €'],
+['Règles IR','Abattement spécial des plus de 65 ans ?','2 796 € si RNG ≤ 17 510 €\n1 398 € si RNG entre 17 510 € et 28 170 €'],
+['Règles IR','Le PAS supprime-t-il la déclaration de revenus ?','Non. PAS depuis le 1er janvier 2019, mais déclaration 2042 chaque année.'],
+['Salaires et pensions','Exonération des heures supplémentaires ?','Jusqu’à 7 500 € net par an et par salarié'],
+['Salaires et pensions','Déduction forfaitaire de 10 % : plancher et plafond ?','Minimum 509 €, maximum 14 555 € par personne'],
+['Salaires et pensions','Frais réels : distance domicile-travail admise sans justification ?','40 km'],
+['Salaires et pensions','Abattement sur les pensions de retraite ?','10 %, plafonné à 4 439 € par foyer'],
+['Salaires et pensions','Part imposable d’une rente viagère à titre onéreux ?','Moins de 50 ans : 70 %\n50 à 59 ans : 50 %\n60 à 69 ans : 40 %\n70 ans et plus : 30 %'],
+['Salaires et pensions','Plafond d’exonération d’un job étudiant ?','5 405 € (3 SMIC mensuels), étudiant de 25 ans au plus'],
+['Salaires et pensions','Plafond d’exonération d’un apprenti ou stagiaire ?','22 404 €'],
+['Salaires et pensions','IJ d’accident du travail ou de maladie professionnelle ?','Exonérées à 50 %\n(maladie ordinaire : imposables)'],
+['Placements','Taux du PFU en 2026 ?','31,4 % = 12,8 % d’IR + 18,6 % de PS'],
+['Placements','Avantage de l’option pour le barème sur les dividendes ?','Abattement de 40 % + CSG déductible de 6,8 %'],
+['Placements','Le prélèvement de 12,8 % à la source, c’est quoi ?','Un acompte (PFO, non libératoire), régularisé l’année suivante'],
+['Placements','Seuils de RFR pour la dispense d’acompte ?','Intérêts : 25 000 € seul / 50 000 € couple\nDividendes : 50 000 € seul / 75 000 € couple\nDemande avant le 30 novembre'],
+['Placements','Abattement pour durée de détention (titres achetés avant 2018, option barème) ?','2 à 8 ans : 50 %\n8 ans et plus : 65 %'],
+['Placements','Retrait d’un PEA avant / après 5 ans ?','Avant : clôture + PFU 31,4 %\nAprès : exonéré d’IR, PS dus'],
+['Placements','L’option pour le barème est-elle ligne par ligne ?','Non : elle est globale (tous les RCM et PV mobilières de l’année)'],
+['Immobilier','Micro-foncier : seuil et abattement ?','Loyers ≤ 15 000 €, abattement 30 %'],
+['Immobilier','Option pour le réel foncier : engagement ?','Irrévocable 3 ans, déclaration 2044'],
+['Immobilier','Plafond du déficit foncier imputable sur le revenu global ?','10 700 € par an\nLe reste (et la part des intérêts d’emprunt) : sur les revenus fonciers des 10 années suivantes'],
+['Immobilier','Taux d’imposition d’une plus-value immobilière ?','19 % d’IR + 17,2 % de PS'],
+['Immobilier','Exonération totale d’une PV immobilière ?','IR : après 22 ans\nPS : après 30 ans\nAbattements dès la 6e année'],
+['Immobilier','Forfaits majorant le prix d’acquisition ?','Frais d’achat : 7,5 %\nTravaux : 15 % si détenu plus de 5 ans'],
+['Immobilier','Citez 3 plus-values immobilières exonérées.','Résidence principale, vente ≤ 15 000 €, expropriation (aussi : 1re cession réinvestie en RP, logement social, surélévation)'],
+['Calcul','Ordre du calcul de l’IR ?','Revenus catégoriels nets → RBG → − charges → RNG → − abattements → RNI → QF → impôt brut → plafonnement → décote → réductions/crédits'],
+['Calcul','Formule du quotient familial ?','QF = RNI ÷ nombre de parts'],
+['Calcul','Nombre de parts d’un couple avec 3 enfants ?','4 parts\n(2 + 0,5 + 0,5 + 1)'],
+['Calcul','Plafonnement du quotient familial ?','1 807 € par demi-part supplémentaire'],
+['Calcul','Formule de la décote ?','Seul : 897 € − 45,25 % × IR brut (si IR < 1 982 €)\nCouple : 1 483 € − 45,25 % × IR brut (si IR < 3 277 €)\nIR net = IR brut − décote'],
+['Calcul','Réduction d’impôt ou crédit d’impôt : la différence ?','Réduction : l’excédent est perdu\nCrédit : l’excédent est remboursé'],
+['Calcul','Emploi d’un salarié à domicile ?','Crédit d’impôt de 50 %, dépenses plafonnées à 12 000 €'],
+['Calcul','Frais de garde d’un enfant de moins de 6 ans ?','Crédit d’impôt de 50 %, dépenses plafonnées à 3 500 € par enfant'],
+['Calcul','Dons aux associations ?','Réduction de 66 % (limite 20 % du revenu imposable)\n75 % jusqu’à 2 000 € pour l’aide aux personnes en difficulté'],
+['Calcul','Frais de scolarité ?','Réduction : 61 € collège, 153 € lycée, 183 € études supérieures'],
+['Calcul','PER, frais professionnels : avant ou après le RBG ?','Frais pro : avant (charge catégorielle)\nPER : après (charge du revenu global)']
+];
+
+const QUIZ=[
+['Revenus','Un artisan déclare 60 000 € de prestations de services en micro-BIC. Revenu imposable ?',['30 000 €','17 400 €','39 600 €','60 000 €'],0,'Abattement de 50 % : 60 000 × 50 % = 30 000 €.'],
+['Revenus','Une psychologue déclare 50 000 € de recettes en micro-BNC. Revenu imposable ?',['33 000 €','25 000 €','14 500 €','17 000 €'],0,'Abattement de 34 % : 50 000 × 66 % = 33 000 €.'],
+['Revenus','Un commerçant vend des marchandises pour 100 000 € (micro-BIC). Revenu imposable ?',['29 000 €','50 000 €','66 000 €','71 000 €'],0,'Abattement de 71 % : 100 000 × 29 % = 29 000 €.'],
+['Revenus','Les loyers d’une location meublée relèvent :',['des BIC','des revenus fonciers','des BNC','des RCM'],0,'Location nue = revenus fonciers, location meublée = BIC.'],
+['Règles IR','Deux concubins vivant ensemble :',['font deux déclarations séparées','font une déclaration commune','choisissent librement','ne déclarent que le plus gros revenu'],0,'Seuls les mariés et pacsés forment un foyer commun.'],
+['Règles IR','Quel critère suffit pour être domicilié fiscalement en France ?',['Un seul des critères (foyer, activité, intérêts économiques)','Les trois critères ensemble','La nationalité française','Avoir un compte bancaire en France'],0,'Les critères sont alternatifs : un seul suffit.'],
+['Règles IR','Un impôt final de 50 € :',['n’est pas recouvré','est payé en une fois','est reporté l’année suivante','est doublé'],0,'En dessous de 61 €, l’impôt n’est pas mis en recouvrement.'],
+['Règles IR','Combien de parts pour un couple marié avec 3 enfants ?',['4','3,5','3','5'],0,'2 + 0,5 + 0,5 + 1 (le 3e enfant compte pour une part entière).'],
+['Salaires et pensions','Plafond de la déduction forfaitaire de 10 % par personne ?',['14 555 €','4 439 €','10 700 €','7 500 €'],0,'4 439 € est le plafond pour les pensions (par foyer).'],
+['Salaires et pensions','Plafond de l’abattement de 10 % sur les pensions de retraite ?',['4 439 € par foyer','14 555 € par personne','509 € par personne','Il n’y a pas de plafond'],0,'Ne pas confondre avec le plafond des salaires.'],
+['Salaires et pensions','Rente viagère à titre onéreux, premier versement à 62 ans. Part imposable ?',['40 %','30 %','50 %','70 %'],0,'60 à 69 ans : 40 %. Le pourcentage est fixé pour toute la durée de la rente.'],
+['Salaires et pensions','Un étudiant de 23 ans gagne 7 000 € en job d’été. Montant imposable ?',['1 595 €','7 000 €','0 €','1 600 €'],0,'Exonération jusqu’à 5 405 € : 7 000 − 5 405 = 1 595 €.'],
+['Salaires et pensions','Les heures supplémentaires sont exonérées d’IR dans la limite de :',['7 500 € net par an','5 000 € brut par an','10 % du salaire','Elles sont toujours imposables'],0,'7 500 € net par salarié et par an.'],
+['Placements','Taux global du PFU en 2026 ?',['31,4 %','30 %','17,2 %','12,8 %'],0,'12,8 % d’IR + 18,6 % de prélèvements sociaux.'],
+['Placements','Avec l’option pour le barème, les dividendes bénéficient :',['d’un abattement de 40 %','d’un abattement de 10 %','d’une exonération totale','de rien de plus'],0,'Abattement de 40 %, plus 6,8 % de CSG déductible.'],
+['Placements','TMI de 11 %, 1 000 € de dividendes. Option la moins chère ?',['Le barème (≈ 252 € contre 314 €)','Le PFU (314 €)','Identique','Impossible à dire'],0,'Barème : 1 000 × 60 % × 11 % = 66 € + 186 € de PS = 252 €. PFU : 314 €.'],
+['Placements','Le prélèvement de 12,8 % fait par la banque lors du versement est :',['un acompte d’impôt','l’impôt définitif','une cotisation sociale','une amende'],0,'C’est le PFO, non libératoire : il est imputé sur l’impôt définitif l’année suivante.'],
+['Placements','Retrait sur un PEA ouvert depuis 7 ans :',['exonéré d’IR, mais PS dus','PFU de 31,4 %','totalement exonéré','clôture du plan'],0,'Après 5 ans : pas de clôture, pas d’IR, mais les prélèvements sociaux restent dus.'],
+['Immobilier','Le micro-foncier s’applique si les loyers bruts annuels sont :',['≤ 15 000 €','≤ 83 600 €','≤ 10 700 €','≤ 23 000 €'],0,'Abattement forfaitaire de 30 %.'],
+['Immobilier','L’option pour le régime réel foncier est irrévocable pendant :',['3 ans','1 an','5 ans','10 ans'],0,'3 ans.'],
+['Immobilier','Le déficit foncier s’impute sur le revenu global dans la limite de :',['10 700 €','15 000 €','4 439 €','Sans limite'],0,'Le surplus est reportable 10 ans sur les revenus fonciers.'],
+['Immobilier','Une plus-value immobilière est exonérée de prélèvements sociaux après :',['30 ans','22 ans','15 ans','5 ans'],0,'IR : 22 ans, PS : 30 ans.'],
+['Calcul','Le plafonnement du quotient familial est de :',['1 807 € par demi-part','3 614 € par enfant','897 € par part','1 483 € par foyer'],0,'1 807 € par demi-part supplémentaire (3 614 € pour 2 demi-parts).'],
+['Calcul','Célibataire, impôt brut de 1 000 €. Impôt après décote ?',['556 €','444 €','1 000 €','103 €'],0,'Décote = 897 − 45,25 % × 1 000 = 444,50 €. Impôt = 1 000 − 444,50 ≈ 556 €.'],
+['Calcul','Les versements sur un PER se déduisent :',['du revenu brut global','du salaire brut','de l’impôt brut','du quotient familial'],0,'C’est une charge du revenu global (RBG → RNG).'],
+['Calcul','Si un crédit d’impôt dépasse l’impôt dû :',['l’excédent est remboursé','l’excédent est perdu','il est reporté 10 ans','il est interdit'],0,'C’est la différence avec une réduction d’impôt.'],
+['Calcul','Frais de garde d’un enfant de 4 ans : crédit d’impôt maximal ?',['1 750 €','3 500 €','875 €','2 500 €'],0,'50 % de 3 500 € = 1 750 € (875 € par parent en résidence alternée).']
+];
+
+const KEYS=[
+['Barème 2026','0 / 11 / 30 / 41 / 45 %','Tranches : 11 600 · 29 579 · 84 577 · 181 917 €'],
+['Plafond du QF','1 807 €','par demi-part supplémentaire'],
+['Décote','897 € / 1 483 €','− 45,25 % de l’IR brut (seul / couple)'],
+['Seuil de recouvrement','61 €','en dessous, rien à payer'],
+['Frais professionnels','10 %','min. 509 €, max. 14 555 € par personne'],
+['Pensions','10 %','max. 4 439 € par foyer'],
+['Heures supplémentaires','7 500 €','exonérées (net, par an)'],
+['Micro-BIC','71 % / 50 %','203 100 € vente / 83 600 € services'],
+['Micro-BNC','34 %','83 600 €'],
+['Micro-foncier','30 %','loyers ≤ 15 000 €'],
+['Déficit foncier','10 700 €','sur le revenu global, puis 10 ans sur fonciers'],
+['PFU','31,4 %','12,8 % IR + 18,6 % PS'],
+['PV immobilière','19 % + 17,2 %','exonérée d’IR à 22 ans, de PS à 30 ans'],
+['Enfant marié rattaché','6 855 €','abattement par personne']
+];
+
+const FICHES=[
+['Les sources de revenus',['<b>Activité</b> : salaires (traitements et salaires), indépendants (BIC, BNC, BA).','<b>Remplacement</b> : retraite, chômage, IJ ; certains imposables, d’autres exonérés.','<b>Sociales</b> : RSA, prime d’activité, allocations familiales : exonérées.','<b>Patrimoine</b> : loyers, intérêts, dividendes, plus-values.','Le CA d’un indépendant n’est <b class="r">pas</b> son revenu.']],
+['Les régimes micro',['Micro-BIC vente : <b class="r">71 %</b> jusqu’à 203 100 €.','Micro-BIC services et meublés : <b class="r">50 %</b> jusqu’à 83 600 €.','Meublé de tourisme non classé : <b class="r">30 %</b> jusqu’à 15 000 €.','Micro-BNC : <b class="r">34 %</b> jusqu’à 83 600 €, sinon déclaration contrôlée.','Imposable = CA × (1 − abattement).']],
+['Les règles générales',['IR : direct, annuel, global, progressif, personnel.','Foyer = seul, ou couple marié/pacsé, + personnes à charge. Concubins = 2 foyers.','Rattachement : enfant majeur de moins de 21 ans (25 ans s’il étudie).','PAS depuis 2019, déclaration 2042 toujours obligatoire.']],
+['Salaires et pensions',['Salaire net imposable − 10 % (ou frais réels).','Heures sup exonérées jusqu’à 7 500 €.','Pensions − 10 % (max. 4 439 € par foyer).','Rente viagère à titre onéreux : 70 / 50 / 40 / 30 % selon l’âge au 1er versement.','Pension alimentaire : déductible pour le payeur, imposable pour celui qui la reçoit.']],
+['Les placements (RCM)',['PFU <b class="r">31,4 %</b> par défaut, option barème globale.','Barème : abattement de 40 % sur dividendes + CSG déductible 6,8 %.','12,8 % prélevés à la source = acompte, régularisé ensuite.','TMI 0 ou 11 % : le barème gagne souvent ; TMI 30 % et plus : le PFU.','PEA : après 5 ans, exonéré d’IR (PS dus).']],
+['L’immobilier',['Location nue → fonciers ; meublée → BIC.','Micro-foncier ≤ 15 000 €, abattement 30 %. Réel : 2044, option 3 ans.','Déficit foncier : 10 700 € sur le revenu global.','PV immo : 19 % + 17,2 %, forfaits 7,5 % et 15 %, exonération 22 / 30 ans.','Abattement IR : 6 % par an de la 6e à la 21e année, 4 % la 22e.']],
+['Le calcul de l’IR',['Revenus nets catégoriels → <b>RBG</b> → − charges (PER, pension) → <b>RNG</b> → − abattements → <b>RNI</b>.','QF = RNI ÷ parts ; barème sur le QF ; × parts = impôt brut.','Plafonnement : 1 807 € par demi-part.','Décote si impôt brut < 1 982 € (seul) ou 3 277 € (couple).','Puis réductions (non remboursables) et crédits (remboursables).']]
+];
+
+/* ---------- moteur de calcul IR ---------- */
+const BR=[[11600,0],[29579,.11],[84577,.30],[181917,.41],[Infinity,.45]];
+const taxPart=q=>{let t=0,p=0;for(const[l,r]of BR){if(q>p)t+=(Math.min(q,l)-p)*r;p=l}return t};
+const brut=(R,N)=>taxPart(R/N)*N;
+const nbParts=(sit,k)=>(sit==='couple'?2:1)+(k<=2?k*.5:1+(k-2));
+const tmi=q=>{for(const[l,r]of BR)if(q<=l)return r;return .45};
+const fmtP=p=>String(p).replace('.',',');
+function ir(R,sit,k){
+  const N=nbParts(sit,k),base=sit==='couple'?2:1,demi=(N-base)*2;
+  const iN=brut(R,N),iB=brut(R,base),avantage=iB-iN,plaf=1807*demi;
+  const plafonne=demi>0&&avantage>plaf;
+  const ib=Math.round(plafonne?iB-plaf:iN);
+  const seuil=sit==='couple'?3277:1982,forf=sit==='couple'?1483:897;
+  let dec=0;if(ib<seuil)dec=Math.min(ib,Math.round(forf-.4525*ib));if(dec<0)dec=0;
+  const net=ib-dec;
+  return{N,base,demi,iN:Math.round(iN),iB:Math.round(iB),avantage:Math.round(avantage),plaf,plafonne,ib,seuil,forf,dec,net,pay:net<61?0:net,q:R/N}
+}
+
+/* ---------- navigation ---------- */
+const views=['cartes','quiz','calcul','exos','fiches'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'cartes';
+  for(const id of views)$(id).classList.toggle('on',id===v);
+  for(const a of $('nav').children)a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
+addEventListener('hashchange',route);route();
+
+/* ---------- cartes ---------- */
+const themes=[...new Set(CARDS.map(c=>c[0]))];
+$('fTheme').innerHTML='<option value="">Tous les thèmes ('+CARDS.length+' cartes)</option>'+themes.map(t=>`<option>${esc(t)}</option>`).join('');
+let known=store.get('known',{}),deck=[],fi=0,shown=false;
+function buildDeck(){const t=$('fTheme').value,only=$('fOnly').checked;
+  deck=CARDS.map((c,i)=>i).filter(i=>(!t||CARDS[i][0]===t)&&(!only||!known[i]));fi=0;shown=false;drawCard()}
+function drawCard(){const box=$('fCard');
+  const tot=CARDS.filter((c,i)=>!$('fTheme').value||c[0]===$('fTheme').value);
+  const k=CARDS.reduce((s,c,i)=>s+((!$('fTheme').value||c[0]===$('fTheme').value)&&known[i]?1:0),0);
+  $('fProg').style.width=(tot.length?k/tot.length*100:0)+'%';
+  $('fStat').textContent=`${k} carte${k>1?'s':''} sue${k>1?'s':''} sur ${tot.length}`+(deck.length?` · carte ${fi+1} / ${deck.length}`:'');
+  if(!deck.length){box.innerHTML='<div class="q">Bravo, plus aucune carte à revoir ici.</div><div class="tag">Décoche « Seulement à revoir » ou change de thème.</div>';return}
+  const c=CARDS[deck[fi]];
+  box.innerHTML=`<div class="tag">${esc(c[0])}${known[deck[fi]]?' · sue ✓':''}</div><div class="q">${esc(c[1])}</div>`+(shown?`<div class="a">${esc(c[2])}</div>`:'<div class="muted">Clique pour voir la réponse</div>')}
+const flip=()=>{shown=!shown;drawCard()};
+const move=d=>{if(!deck.length)return;fi=(fi+d+deck.length)%deck.length;shown=false;drawCard()};
+const mark=v=>{if(!deck.length)return;known[deck[fi]]=v;if(!v)delete known[deck[fi]];store.set('known',known);
+  if($('fOnly').checked&&v){deck.splice(fi,1);if(fi>=deck.length)fi=0;shown=false;drawCard()}else move(1)};
+$('fCard').onclick=flip;
+$('fCard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+$('fNext').onclick=()=>move(1);$('fPrev').onclick=()=>move(-1);
+$('fYes').onclick=()=>mark(true);$('fNo').onclick=()=>mark(false);
+$('fShuffle').onclick=()=>{shuffle(deck);fi=0;shown=false;drawCard()};
+$('fReset').onclick=()=>{known={};store.set('known',known);buildDeck()};
+$('fTheme').onchange=buildDeck;$('fOnly').onchange=buildDeck;
+addEventListener('keydown',e=>{if(!$('cartes').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+buildDeck();
+
+/* ---------- quiz ---------- */
+const qThemes=[...new Set(QUIZ.map(q=>q[0]))];
+$('qTheme').innerHTML='<option value="">Tous les thèmes ('+QUIZ.length+' questions)</option>'+qThemes.map(t=>`<option>${esc(t)}</option>`).join('');
+let qs=[],qi=0,qScore=0,answered=false;
+function startQuiz(){const t=$('qTheme').value;
+  qs=shuffle(QUIZ.filter(q=>!t||q[0]===t).map(q=>{const o=q[2].map((x,i)=>({x,ok:i===q[3]}));return{t:q[0],q:q[1],o:shuffle(o),e:q[4]}}));
+  qi=0;qScore=0;answered=false;drawQ()}
+function drawQ(){const best=store.get('best',null);$('qBest').textContent=best?`Meilleur score : ${best}`:'';
+  const box=$('qBox');
+  if(qi>=qs.length){const pc=Math.round(qScore/qs.length*100);
+    const prev=store.get('bestPc',0);if(pc>=prev){store.set('bestPc',pc);store.set('best',`${qScore} / ${qs.length}`)}
+    box.innerHTML=`<p class="muted">Résultat</p><div class="score">${qScore} / ${qs.length}</div><p>${pc>=80?'Très bien, tu maîtrises.':pc>=50?'Pas mal. Revois les cartes des thèmes où tu as hésité.':'Repasse par les cartes et les fiches, puis retente.'}</p><button class="main" id="qAgain">Recommencer</button>`;
+    $('qAgain').onclick=startQuiz;return}
+  const q=qs[qi];
+  box.innerHTML=`<p class="muted" style="margin:0">Question ${qi+1} / ${qs.length} · ${esc(q.t)} · score ${qScore}</p><h2 style="margin-top:10px">${esc(q.q)}</h2><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(o.x)}</button>`).join('')}</div><div id="qExp"></div>`;
+  answered=false;
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
+    const o=q.o[+b.dataset.i];if(o.ok)qScore++;
+    box.querySelectorAll('.opts button').forEach(x=>{if(q.o[+x.dataset.i].ok)x.classList.add('good')});
+    if(!o.ok)b.classList.add('bad');
+    $('qExp').innerHTML=`<div class="exp"><b>${o.ok?'Bonne réponse.':'Raté.'}</b> ${esc(q.e)}</div><div class="row" style="justify-content:flex-start"><button class="main" id="qNext">${qi+1<qs.length?'Question suivante →':'Voir le résultat'}</button></div>`;
+    $('qNext').onclick=()=>{qi++;drawQ()};$('qNext').focus()})}
+$('qRestart').onclick=startQuiz;$('qTheme').onchange=startQuiz;startQuiz();
+
+/* ---------- simulateur ---------- */
+const deduc=s=>s>0?Math.min(s,Math.max(509,Math.min(s*.1,14555))):0;
+function calc(){
+  const sit=$('cSit').value,k=+$('cKids').value;
+  const s1=Math.max(0,+$('cS1').value||0),s2=sit==='couple'?Math.max(0,+$('cS2').value||0):0;
+  $('cS2').disabled=sit!=='couple';
+  const f=Math.min(15000,Math.max(0,+$('cF').value||0)),per=Math.max(0,+$('cPer').value||0);
+  const d1=deduc(s1),d2=deduc(s2),fn=f*.7;
+  const rbg=s1-d1+s2-d2+fn,rni=Math.max(0,Math.round(rbg-per));
+  const r=ir(rni,sit,k);
+  $('cOut').textContent=eur(r.pay);
+  $('cKpi').innerHTML=[['RNI',eur(rni)],['Parts',fmtP(r.N)],['Quotient familial',eur(r.q)],['TMI',Math.round(tmi(r.plafonne?rni/r.base:r.q)*100)+' %'],['Taux moyen',(rni?(r.pay/rni*100).toFixed(1).replace('.',','):'0')+' %']].map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  let p=0;$('cTr').innerHTML=BR.map(([l,rt])=>{const lo=p,hi=l;p=l;const span=(hi===Infinity?Math.max(r.q,lo)+1:hi)-lo;const fill=Math.max(0,Math.min(r.q,hi)-lo);
+    const pct=hi===Infinity?(fill>0?100:0):fill/span*100;const hot=r.q>lo&&r.q<=hi;
+    return `<div class="tr${hot?' hot':''}"><span><b>${Math.round(rt*100)} %</b> <span class="muted">${hi===Infinity?'> '+lo.toLocaleString('fr-FR'):(lo?lo.toLocaleString('fr-FR'):'0')+' → '+hi.toLocaleString('fr-FR')}</span></span><span class="t"><i style="width:${pct}%"></i></span><span class="v">${eur(fill*rt)}</span></div>`}).join('')+`<p class="muted">Impôt sur une part : ${eur(taxPart(r.q))} × ${fmtP(r.N)} part${r.N>1?'s':''} = ${eur(r.iN)}</p>`;
+  const st=[];
+  st.push(`Salaires : ${eur(s1)}${sit==='couple'?' + '+eur(s2):''} − 10 % (${eur(d1+d2)}) = <b class="n">${eur(s1-d1+s2-d2)}</b>`);
+  if(f)st.push(`Micro-foncier : ${eur(f)} × 70 % = <b class="n">${eur(fn)}</b>`);
+  st.push(`RBG = <b class="n">${eur(rbg)}</b>`+(per?` ; − PER ${eur(per)}`:'')+` → RNI = <b class="n">${eur(rni)}</b>`);
+  st.push(`Parts : ${sit==='couple'?'2':'1'}${k?' + enfants':''} = <b>${fmtP(r.N)}</b> ; QF = ${eur(rni)} ÷ ${fmtP(r.N)} = <b class="n">${eur(r.q)}</b>`);
+  st.push(`Impôt brut avec ${fmtP(r.N)} parts : <b class="n">${eur(r.iN)}</b>`);
+  if(r.demi>0)st.push(`Plafonnement : sans les enfants (${r.base} part${r.base>1?'s':''}) l’impôt serait ${eur(r.iB)}. Avantage ${eur(r.avantage)} ${r.plafonne?'&gt;':'≤'} plafond ${eur(r.plaf)} (${r.demi} demi-part${r.demi>1?'s':''} × 1 807 €)`+(r.plafonne?` → impôt = ${eur(r.iB)} − ${eur(r.plaf)} = <b class="n">${eur(r.ib)}</b>`:' → pas de plafonnement'));
+  st.push(r.ib<r.seuil?`Décote (impôt &lt; ${eur(r.seuil)}) : ${eur(r.forf)} − 45,25 % × ${eur(r.ib)} = ${eur(r.dec)} → impôt = <b class="n">${eur(r.net)}</b>`:`Pas de décote (impôt ≥ ${eur(r.seuil)})`);
+  if(r.net>0&&r.net<61)st.push('Impôt inférieur à 61 € : non recouvré, rien à payer.');
+  $('cSteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');
+  store.set('calc',{sit,k,s1:$('cS1').value,s2:$('cS2').value,f:$('cF').value,per:$('cPer').value})
+}
+const setC=o=>{$('cSit').value=o.sit;$('cKids').value=o.k;$('cS1').value=o.s1;$('cS2').value=o.s2;$('cF').value=o.f;$('cPer').value=o.per;calc()};
+$('cForm').oninput=calc;$('cForm').onchange=calc;$('cForm').onsubmit=e=>e.preventDefault();
+$('cEx1').onclick=()=>setC({sit:'couple',k:2,s1:60000,s2:30000,f:0,per:0});
+$('cEx2').onclick=()=>setC({sit:'seul',k:0,s1:25000,s2:0,f:0,per:0});
+const saved=store.get('calc',null);if(saved)setC(saved);else calc();
+
+/* ---------- exercices ---------- */
+let ex=null,eOk=store.get('eOk',0),eTot=store.get('eTot',0),eDone=false;
+const eScore=()=>$('eScore').textContent=eTot?`Réussis : ${eOk} / ${eTot}`:'';
+const GEN={
+ ir(){const sit=pick(['seul','couple','couple']),k=rnd(0,3),R=rnd(sit==='couple'?24000:14000,sit==='couple'?160000:90000,100),r=ir(R,sit,k);
+  const st=[`Parts : ${sit==='couple'?2:1}${k?' + '+k+' enfant'+(k>1?'s':''):''} = ${fmtP(r.N)} ; QF = ${eur(R)} ÷ ${fmtP(r.N)} = ${eur(r.q)}`,`Impôt par part : ${eur(taxPart(r.q))} ; × ${fmtP(r.N)} = ${eur(r.iN)}`];
+  if(r.demi>0)st.push(`Plafonnement : impôt avec ${r.base} part${r.base>1?'s':''} = ${eur(r.iB)} ; avantage ${eur(r.avantage)} ${r.plafonne?'> plafond '+eur(r.plaf)+' → impôt = '+eur(r.ib):'≤ plafond '+eur(r.plaf)+' → on garde '+eur(r.ib)}`);
+  st.push(r.ib<r.seuil?`Décote : ${eur(r.forf)} − 45,25 % × ${eur(r.ib)} = ${eur(r.dec)} → ${eur(r.net)}`:`Pas de décote (impôt ≥ ${eur(r.seuil)})`);
+  return{q:`${sit==='couple'?'Un couple marié':'Une personne célibataire'}${k?' avec '+k+' enfant'+(k>1?'s':'')+' à charge':' sans enfant'} a un revenu net imposable de <b class="n">${eur(R)}</b>. Calcule l’impôt après plafonnement et décote.`,a:r.net,st}},
+ micro(){const t=pick([['vente de marchandises (micro-BIC)',.71,203100],['prestations de services artisanales (micro-BIC)',.5,83600],['activité libérale (micro-BNC)',.34,83600],['meublé de tourisme non classé (micro-BIC)',.3,15000]]);
+  const ca=rnd(Math.round(t[2]*.2/100)*100,Math.floor(t[2]/100)*100,100);
+  return{q:`Un indépendant déclare <b class="n">${eur(ca)}</b> de chiffre d’affaires en ${t[0]}. Quel est son revenu imposable ?`,a:Math.round(ca*(1-t[1])),st:[`Seuil ${eur(t[2])} non dépassé : régime micro`,`Abattement forfaitaire de ${Math.round(t[1]*100)} %`,`${eur(ca)} × ${Math.round((1-t[1])*100)} % = ${eur(ca*(1-t[1]))}`]}},
+ rente(){const m=rnd(6000,24000,600),age=rnd(40,85),p=age<50?.7:age<60?.5:age<70?.4:.3;
+  return{q:`Une personne reçoit une rente viagère à titre onéreux de <b class="n">${eur(m)}</b> par an. Elle avait ${age} ans au premier versement. Quel montant est imposable ?`,a:Math.round(m*p),st:[`${age} ans au premier versement → ${Math.round(p*100)} % imposable (fixé à vie)`,`${eur(m)} × ${Math.round(p*100)} % = ${eur(m*p)}`]}},
+ div(){const d=rnd(1000,10000,100),t=pick([0,.11,.30,.41]),pfu=d*.314,bar=d*.6*t+d*.186,best=Math.min(pfu,bar);
+  return{q:`Un client à la TMI de <b>${Math.round(t*100)} %</b> perçoit <b class="n">${eur(d)}</b> de dividendes. Quel est le coût total (IR + PS) avec l’option la moins chère ? (sans tenir compte de la CSG déductible)`,a:Math.round(best),st:[`PFU : ${eur(d)} × 31,4 % = ${eur(pfu)}`,`Barème : IR = ${eur(d)} × 60 % × ${Math.round(t*100)} % = ${eur(d*.6*t)} ; PS = ${eur(d*.186)} ; total ${eur(bar)}`,`Option la moins chère : ${bar<pfu?'le barème':bar>pfu?'le PFU':'égalité'} → ${eur(best)}`]}},
+ pvi(){let a,v,y,pc,pv;do{a=rnd(150000,400000,5000);v=Math.round(a*(1.3+Math.random()*.6)/1000)*1000;y=rnd(6,21);pc=a*1.225;pv=v-pc}while(pv<=0);
+  const ab=(y-5)*.06,base=pv*(1-ab),irv=base*.19;
+  return{q:`Un appartement (pas une résidence principale) acheté <b class="n">${eur(a)}</b> est revendu <b class="n">${eur(v)}</b> après ${y} ans. On applique les forfaits de 7,5 % (frais) et 15 % (travaux). Quel est l’impôt sur le revenu (19 %) sur la plus-value ?`,a:Math.round(irv),st:[`Prix d’acquisition corrigé : ${eur(a)} + 7,5 % + 15 % = ${eur(pc)}`,`Plus-value brute : ${eur(v)} − ${eur(pc)} = ${eur(pv)}`,`Abattement IR : (${y} − 5) × 6 % = ${Math.round(ab*100)} % → base ${eur(base)}`,`IR : ${eur(base)} × 19 % = ${eur(irv)} (+ prélèvements sociaux à 17,2 % sur une base différente)`]}}
+};
+function newEx(){ex=GEN[$('eType').value]();eDone=false;$('eQ').innerHTML=`<h2>${ex.q}</h2>`;$('eIn').value='';$('eFb').textContent='';$('eFb').className='fb';$('eSteps').innerHTML='';$('eIn').focus()}
+const showSol=()=>{$('eSteps').innerHTML=ex.st.map(s=>`<li>${s}</li>`).join('')+`<li><b class="r">Réponse : ${eur(ex.a)}</b></li>`};
+$('eForm').onsubmit=e=>{e.preventDefault();if(!ex||$('eIn').value==='')return;const v=+$('eIn').value,ok=Math.abs(v-ex.a)<=3;
+  if(!eDone){eTot++;if(ok)eOk++;eDone=true;store.set('eOk',eOk);store.set('eTot',eTot);eScore()}
+  $('eFb').className='fb '+(ok?'ok':'ko');$('eFb').textContent=ok?'Juste ! Bien joué.':`Pas tout à fait : la bonne réponse est ${eur(ex.a)}.`;showSol()};
+$('eSol').onclick=()=>{if(ex)showSol()};
+$('eNew').onclick=newEx;$('eType').onchange=newEx;eScore();newEx();
+
+/* ---------- fiches ---------- */
+$('kTab').innerHTML=KEYS.map(k=>`<tr><td data-l="Règle"><b>${esc(k[0])}</b></td><td data-l="Chiffre" class="num"><b class="r">${esc(k[1])}</b></td><td data-l="À retenir">${esc(k[2])}</td></tr>`).join('');
+$('fGrid').innerHTML=FICHES.map(f=>`<div class="card"><h3>${f[0]}</h3><ul>${f[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
