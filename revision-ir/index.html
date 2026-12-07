@@ -91,6 +91,28 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fb{margin-top:16px}
 .fb.ok{color:var(--ok);font-weight:700}
 .fb.ko{color:var(--red);font-weight:700}
+/* lessons */
+.learn{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px}
+.toc button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;font-weight:400;padding:8px 10px;align-items:flex-start}
+.toc button.on{background:var(--blueBg);color:var(--blue);font-weight:700}
+.toc button i{font-style:normal;flex:none;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--mute);display:grid;place-items:center;font-size:13px}
+.toc button.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson{max-width:760px}
+.lesson h2{font-size:clamp(26px,3.4vw,36px)}
+.lesson .lead{font-size:19px;font-weight:600;color:var(--blue);margin:10px 0 18px}
+.lesson h3{margin-top:22px}
+.lesson p,.lesson li{max-width:68ch}
+.box{border-radius:10px;padding:14px 18px;margin:16px 0}
+.box>b:first-child{display:block;margin-bottom:4px}
+.box.ex{background:var(--panel);border:1px solid var(--line)}
+.box.trap{background:var(--redBg);border-left:4px solid var(--red)}
+.box.keep{background:var(--blueBg);border-left:4px solid var(--blue)}
+.box ul{margin:4px 0 0;padding-left:1.1em}
+.chk{border-top:2px solid var(--ink);margin-top:28px;padding-top:12px}
+.chk .opts{margin:10px 0}
+.lnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px}
+@media(max-width:800px){.learn{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
 @media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}.tr{grid-template-columns:7.5em minmax(0,1fr) 5.5em}nav a{padding:8px 10px;font-size:15px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
 @media(prefers-reduced-motion:no-preference){.prog i,.tr .t i{transition:width .35s ease}}
@@ -98,13 +120,25 @@ td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header class="top">
-<h1>Réviser l’impôt sur le revenu 2026</h1>
-<p>Situation patrimoniale et fiscale du client : cartes mémoire, quiz, simulateur et exercices corrigés. Barème 2026 sur les revenus de 2025.</p>
+<h1>Apprendre et réviser l’impôt sur le revenu 2026</h1>
+<p>Situation patrimoniale et fiscale du client : leçons guidées, cartes mémoire, quiz, simulateur et exercices corrigés. Barème 2026 sur les revenus de 2025.</p>
 <nav id="nav">
-<a href="#cartes">Cartes</a><a href="#quiz">Quiz</a><a href="#calcul">Simulateur IR</a><a href="#exos">Exercices</a><a href="#fiches">Fiches</a>
+<a href="#apprendre">Apprendre</a><a href="#cartes">Cartes</a><a href="#quiz">Quiz</a><a href="#calcul">Simulateur IR</a><a href="#exos">Exercices</a><a href="#fiches">Fiches</a>
 </nav>
 </header>
 <main>
+
+<section id="apprendre">
+<div class="learn">
+<aside class="toc">
+<p class="muted" style="margin:4px 10px 8px">Les leçons, dans l’ordre</p>
+<div id="lToc"></div>
+<p class="muted" style="margin:12px 10px 4px" id="lStat"></p>
+<p class="muted" style="margin:4px 10px">Méthode : une ou deux leçons par jour, leurs questions, puis les cartes du thème le lendemain.</p>
+</aside>
+<article class="lesson" id="lBody"></article>
+</div>
+</section>
 
 <section id="cartes">
 <div class="bar">
@@ -342,11 +376,204 @@ function ir(R,sit,k){
 }
 
 /* ---------- navigation ---------- */
-const views=['cartes','quiz','calcul','exos','fiches'];
-function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'cartes';
+const views=['apprendre','cartes','quiz','calcul','exos','fiches'];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'apprendre';
   for(const id of views)$(id).classList.toggle('on',id===v);
   for(const a of $('nav').children)a.classList.toggle('on',a.getAttribute('href')==='#'+v)}
 addEventListener('hashchange',route);route();
+
+/* ---------- leçons ---------- */
+const LESSONS=[
+{t:'D’où viennent les revenus ?',lead:'Avant de calculer un impôt, on fait l’inventaire : qu’est-ce que le client gagne, et de quelle nature est chaque revenu ?',
+h:`<p>Un ménage peut toucher quatre familles de revenus. Le conseiller doit toutes les repérer, parce que chacune suit ses propres règles fiscales.</p>
+<h3>1. Les revenus d’activité</h3>
+<p>C’est l’argent gagné en travaillant. Deux cas :</p>
+<ul><li><b>Le salarié</b> (contrat de travail, un employeur) touche un <b>salaire</b> : salaire de base, primes, commissions, heures supplémentaires, avantages en nature. Le fonctionnaire touche un <b>traitement</b>. Fiscalement, les deux vont dans la catégorie « traitements et salaires ».</li>
+<li><b>L’indépendant</b> travaille pour son propre compte. Son revenu va dans les <b>BIC</b> (commerçant, artisan, loueur en meublé), les <b>BNC</b> (professions libérales, droits d’auteur, sportifs) ou les <b>BA</b> (agriculteurs).</li></ul>
+<h3>2. Les revenus de remplacement</h3>
+<p>Ils <b>remplacent</b> un salaire quand on ne travaille pas : retraite, allocations chômage, indemnités journalières (IJ) en arrêt maladie.</p>
+<h3>3. Les prestations sociales</h3>
+<p>Elles <b>redistribuent</b> de l’argent aux ménages : allocations familiales, aides au logement, RSA, prime d’activité. La plupart sont exonérées d’impôt.</p>
+<h3>4. Les revenus du patrimoine</h3>
+<p>Ce que rapporte ce qu’on <b>possède</b> : les loyers d’un appartement, les intérêts d’un livret, les dividendes d’actions. Et quand on revend un bien plus cher qu’on l’a acheté, le gain s’appelle une <b>plus-value</b>.</p>
+<div class="box keep"><b>À retenir</b><ul><li>Activité (salarié ou indépendant), remplacement, social, patrimoine.</li><li>Le conseiller distingue le <b>régulier</b> (salaire de base) du <b>variable</b> ou <b>exceptionnel</b> (primes, bonus).</li></ul></div>`,
+q:[['Un client touche des loyers d’un appartement loué. C’est un revenu…',['du patrimoine','d’activité','de remplacement','social'],0,'Il vient d’un bien qu’il possède : c’est un revenu du patrimoine.'],
+['Les allocations chômage sont un revenu…',['de remplacement','du patrimoine','d’activité','exonéré dans tous les cas'],0,'Elles remplacent un salaire. Elles sont d’ailleurs imposables.'],
+['Un avocat libéral déclare ses revenus dans la catégorie…',['BNC','BIC','traitements et salaires','BA'],0,'Professions libérales = Bénéfices Non Commerciaux.']]},
+
+{t:'Les indépendants : micro ou réel',lead:'Pour un indépendant, on n’impose pas le chiffre d’affaires, mais le bénéfice. Le régime micro estime ce bénéfice avec un pourcentage forfaitaire.',
+h:`<p>Un artisan qui encaisse 65 000 € a aussi payé du matériel, de l’essence, une assurance… Ces 65 000 € ne sont donc <b>pas</b> son revenu. Le fisc doit retirer ses charges. Deux façons de faire :</p>
+<ul><li><b>Le régime réel</b> : on retire les vraies charges, avec une comptabilité.</li>
+<li><b>Le régime micro</b> : on ne calcule pas les vraies charges. L’administration retire un <b>abattement forfaitaire</b>, un pourcentage fixe censé les représenter.</li></ul>
+<h3>Les chiffres du micro</h3>
+<div class="scroll"><table><thead><tr><th>Activité</th><th>Plafond du micro</th><th>Abattement</th></tr></thead><tbody>
+<tr><td>Vente de marchandises (BIC)</td><td class="num">203 100 €</td><td class="num"><b class="r">71 %</b></td></tr>
+<tr><td>Prestations de services (BIC)</td><td class="num">83 600 €</td><td class="num"><b class="r">50 %</b></td></tr>
+<tr><td>Professions libérales (BNC)</td><td class="num">83 600 €</td><td class="num"><b class="r">34 %</b></td></tr>
+<tr><td>Meublé de tourisme non classé</td><td class="num">15 000 €</td><td class="num"><b class="r">30 %</b></td></tr></tbody></table></div>
+<p>Logique de l’abattement : un commerçant achète ses marchandises avant de les revendre, il a beaucoup de charges, donc gros abattement (71 %). Un libéral a peu de charges, donc petit abattement (34 %).</p>
+<p>Au-dessus du plafond, on passe au réel : <b>réel simplifié</b> puis <b>réel normal</b> en BIC (vente : jusqu’à 945 000 € puis au-delà ; services : jusqu’à 286 000 € puis au-delà), <b>déclaration contrôlée</b> en BNC.</p>
+<div class="box ex"><b>Exemple</b>Une psychologue encaisse 55 000 €. C’est moins de 83 600 € : micro-BNC.<br>Imposable = 55 000 × (100 % − 34 %) = 55 000 × 66 % = <b class="r">36 300 €</b>.</div>
+<div class="box trap"><b>Le piège</b>Multiplier par l’abattement au lieu de le retirer. 55 000 × 34 % = 18 700 €, c’est ce qu’on <b>enlève</b>, pas ce qu’on impose.</div>
+<div class="box keep"><b>À retenir</b><ul><li>Imposable = CA × (1 − abattement).</li><li>71 % vente, 50 % services, 34 % BNC, 30 % meublé non classé.</li></ul></div>`,
+q:[['Un artisan facture 40 000 € de prestations de services en micro-BIC. Imposable ?',['20 000 €','11 600 €','26 400 €','40 000 €'],0,'Services = 50 % d’abattement : 40 000 × 50 % = 20 000 €.'],
+['Un consultant libéral encaisse 90 000 €. Quel régime ?',['La déclaration contrôlée','Le micro-BNC','Le micro-BIC','Le réel normal BIC'],0,'90 000 € dépasse 83 600 € : il sort du micro-BNC.'],
+['Pourquoi l’abattement de la vente (71 %) est-il plus fort que celui des libéraux (34 %) ?',['Le commerçant a plus de charges (achat des marchandises)','Le commerçant gagne moins','C’est un avantage politique','Il n’y a pas de raison'],0,'L’abattement représente les charges : plus il y en a, plus il est fort.']]},
+
+{t:'Les règles de base de l’IR',lead:'L’impôt sur le revenu se calcule une fois par an, pour tout le foyer, sur l’ensemble de ses revenus, avec un barème qui monte par paliers.',
+h:`<h3>Les 5 caractères (moyen mnémo : DAGPP)</h3>
+<ul><li><b>Direct</b> : payé directement par la personne qui le doit.</li>
+<li><b>Annuel</b> : chaque année en mai, on déclare les revenus de l’année d’avant.</li>
+<li><b>Global</b> : on additionne tous les revenus du foyer, classés en <b>7 catégories</b> (traitements et salaires, BIC, BNC, BA, RCM, revenus fonciers, plus-values). Exception : les plus-values immobilières, taxées tout de suite chez le notaire.</li>
+<li><b>Progressif</b> : plus on gagne, plus le taux monte (0, 11, 30, 41, 45 %).</li>
+<li><b>Personnel</b> : il tient compte de la famille (enfants, mariage).</li></ul>
+<h3>Qui paie en France ?</h3>
+<p>Une personne domiciliée fiscalement en France paie sur <b>tous</b> ses revenus, français et étrangers. Elle est domiciliée en France si elle remplit <b>un seul</b> de ces critères : son foyer ou son séjour principal y est, son activité principale y est, ou le centre de ses intérêts économiques y est.</p>
+<h3>Le foyer fiscal</h3>
+<p>C’est le groupe qui fait <b>une seule</b> déclaration : une personne seule, ou un couple <b>marié ou pacsé</b>, plus les personnes à charge (enfants mineurs, enfants handicapés).</p>
+<ul><li>Un enfant majeur peut être <b>rattaché</b> s’il a moins de 21 ans, ou moins de 25 ans s’il est étudiant. S’il est célibataire, le foyer gagne des parts ; s’il est marié, le foyer a un abattement de 6 855 €. Dans les deux cas, ses revenus s’ajoutent à ceux du foyer.</li></ul>
+<div class="box trap"><b>Le piège</b>Les concubins (en couple, mais ni mariés ni pacsés) font <b>deux</b> déclarations séparées.</div>
+<h3>Le prélèvement à la source</h3>
+<p>Depuis 2019, l’impôt est retenu chaque mois sur la fiche de paie. Mais on <b>déclare toujours</b> ses revenus (formulaire 2042) : ça sert à calculer l’impôt définitif, à prendre en compte les réductions et crédits, à régulariser (rembourser ou réclamer) et à mettre à jour le taux en septembre.</p>
+<div class="box keep"><b>À retenir</b><ul><li>DAGPP, 7 catégories, un seul critère suffit pour le domicile.</li><li>Foyer = seul ou marié/pacsé + personnes à charge. Concubins = 2 foyers.</li><li>Impôt inférieur à 61 € : rien à payer.</li></ul></div>`,
+q:[['Un couple de concubins avec un enfant fait…',['deux déclarations','une déclaration commune','une déclaration au nom de l’enfant','une déclaration s’ils le souhaitent'],0,'Seuls mariés et pacsés déclarent ensemble.'],
+['Un Français vit et travaille à Londres, mais garde tous ses placements en France. Il peut être domicilié fiscalement en France ?',['Oui, si le centre de ses intérêts économiques est en France','Non, il faut les trois critères','Non, il vit à l’étranger','Oui, car il est Français'],0,'Un seul critère suffit (sous réserve des conventions internationales). La nationalité ne compte pas.'],
+['Avec le prélèvement à la source, faut-il encore déclarer ses revenus ?',['Oui, chaque année','Non, plus jamais','Seulement les indépendants','Seulement en cas de remboursement'],0,'La déclaration fixe l’impôt définitif et actualise le taux.']]},
+
+{t:'Salaires, pensions et revenus exonérés',lead:'Pour un salarié, on part du salaire net imposable, puis on retire ses frais professionnels : 10 % automatiquement, ou ses frais réels.',
+h:`<h3>Ce qu’on impose</h3>
+<p>Le salaire de base, les primes, le 13e mois, les pourboires, les avantages en nature (voiture ou logement de fonction), les allocations chômage. Pas les cotisations sociales, ni la CSG déductible.</p>
+<p>Les <b>heures supplémentaires</b> sont exonérées jusqu’à <b class="r">7 500 €</b> net par an.</p>
+<h3>Les frais professionnels</h3>
+<ul><li><b>Option 1 : 10 % forfaitaires</b>, automatiques, entre <b>509 €</b> et <b>14 555 €</b> par personne.</li>
+<li><b>Option 2 : les frais réels</b> (trajets jusqu’à 40 km, repas, formation…), si c’est plus que 10 %. Les trajets en voiture se calculent avec le barème kilométrique.</li></ul>
+<div class="box ex"><b>Exemple</b>Salaire de 30 000 €. Les 10 % donnent 3 000 €.<br>Trajets : voiture 5 CV, 13 200 km par an → (13 200 × 0,357) + 1 395 = 6 107 €.<br>6 107 € &gt; 3 000 € : il choisit les frais réels. Imposable = 30 000 − 6 107 = <b class="r">23 893 €</b>.</div>
+<h3>Les pensions</h3>
+<p>Les retraites sont imposables, avec un abattement de 10 % plafonné à <b class="r">4 439 € par foyer</b> (et non par personne : ce n’est pas le même plafond que les salaires).</p>
+<p><b>Rente viagère à titre onéreux</b> (on a donné un capital ou un bien en échange d’une rente à vie) : seule une partie est imposée, selon l’âge au <b>premier</b> versement : moins de 50 ans 70 %, 50-59 ans 50 %, 60-69 ans 40 %, 70 ans et plus 30 %. Le pourcentage ne change plus ensuite.</p>
+<p><b>Pension alimentaire</b> : celui qui la verse la déduit, celui qui la reçoit est imposé dessus.</p>
+<h3>Ce qui est exonéré</h3>
+<ul><li>Allocations familiales, RSA, prime d’activité, aides au logement, bourses sur critères sociaux.</li>
+<li>Job étudiant (25 ans au plus) : jusqu’à <b>5 405 €</b>. Apprenti et stagiaire : jusqu’à <b>22 404 €</b>. Seul l’excédent est imposé.</li>
+<li>IJ d’accident du travail ou de maladie professionnelle : exonérées à 50 %. IJ de maladie ordinaire : imposables.</li></ul>
+<div class="box trap"><b>Le piège</b>Confondre les plafonds : 14 555 € par <b>personne</b> pour les salaires, 4 439 € par <b>foyer</b> pour les pensions.</div>`,
+q:[['Salaire de 20 000 € et 1 500 € de frais réels. Que choisit-il ?',['Les 10 % (2 000 €)','Les frais réels (1 500 €)','Les deux','Aucun'],0,'Les 10 % donnent 2 000 €, plus que ses 1 500 € de frais réels.'],
+['Rente viagère de 12 000 € par an, premier versement à 72 ans. Montant imposable ?',['3 600 €','4 800 €','6 000 €','12 000 €'],0,'70 ans et plus : 30 %. 12 000 × 30 % = 3 600 €.'],
+['Un étudiant de 20 ans gagne 4 000 € l’été. Imposable ?',['0 €','4 000 €','400 €','1 405 €'],0,'4 000 € est sous le plafond de 5 405 € : tout est exonéré.']]},
+
+{t:'Les placements : PFU ou barème',lead:'Les intérêts, dividendes et plus-values de titres sont taxés par défaut à un taux unique de 31,4 %, le PFU. Le client peut préférer le barème.',
+h:`<h3>Le PFU (flat tax)</h3>
+<p>Par défaut, les revenus des placements (RCM) et les plus-values de titres sont taxés à <b class="r">31,4 %</b> : <b>12,8 %</b> d’impôt sur le revenu + <b>18,6 %</b> de prélèvements sociaux (PS).</p>
+<h3>L’option pour le barème</h3>
+<p>Le client peut demander à être taxé au barème progressif à la place. L’option est <b>globale</b> : elle s’applique à tous ses placements de l’année. Avec le barème :</p>
+<ul><li>les <b>dividendes</b> ont un abattement de <b>40 %</b> (on n’impose que 60 %) ;</li>
+<li><b>6,8 %</b> de CSG deviennent déductibles l’année suivante.</li></ul>
+<div class="box ex"><b>Exemple : 1 000 € de dividendes</b>PFU : 1 000 × 31,4 % = <b>314 €</b>.<br>Barème, TMI 11 % : 1 000 × 60 % × 11 % = 66 € d’IR + 186 € de PS = <b class="r">252 €</b> → le barème gagne.<br>Barème, TMI 30 % : 600 × 30 % = 180 € + 186 € = <b>366 €</b> → le PFU gagne.</div>
+<p>Règle pratique : <b>TMI de 0 ou 11 %</b> → barème souvent meilleur ; <b>TMI de 30 % et plus</b> → PFU.</p>
+<h3>L’acompte de 12,8 %</h3>
+<p>Quand la banque verse des dividendes ou intérêts, elle retient tout de suite 12,8 % (le <b>PFO</b>). Ce n’est qu’une <b>avance</b> : l’année suivante, le fisc calcule l’impôt définitif et rembourse si on a trop payé.</p>
+<p>Les ménages modestes peuvent demander à ne pas payer cet acompte (avant le 30 novembre) si leur revenu fiscal de référence est sous 25 000 € seul / 50 000 € en couple (intérêts), ou 50 000 € / 75 000 € (dividendes). Ce n’est <b>pas</b> une exonération : l’impôt reste dû.</p>
+<h3>Le PEA</h3>
+<p>Les gains restent dans le plan sans impôt. Retrait <b>avant 5 ans</b> : le plan est fermé et les gains taxés au PFU. Retrait <b>après 5 ans</b> : pas d’impôt sur le revenu, seulement les PS.</p>
+<div class="box trap"><b>Le piège</b>Croire que les 12,8 % retenus par la banque sont l’impôt définitif. C’est un acompte.</div>`,
+q:[['Taux du PFU en 2026 ?',['31,4 %','12,8 %','18,6 %','30 %'],0,'12,8 % d’IR + 18,6 % de PS.'],
+['Client à la TMI de 41 %, 2 000 € de dividendes. Meilleure option ?',['Le PFU (628 €)','Le barème (864 €)','Identique','Exonéré'],0,'Barème : 1 200 × 41 % = 492 € + 372 € de PS = 864 €. PFU : 628 €.'],
+['Un client a un PEA depuis 8 ans et retire 10 000 € de gains. Il paie…',['les prélèvements sociaux seulement','le PFU de 31,4 %','rien du tout','12,8 % seulement'],0,'Après 5 ans, pas d’IR, mais les PS restent dus.']]},
+
+{t:'L’immobilier : loyers et plus-values',lead:'Les loyers d’une location nue sont des revenus fonciers ; la revente d’un bien avec un gain est une plus-value, taxée à part.',
+h:`<p>D’abord : location <b>nue</b> (vide) → <b>revenus fonciers</b>. Location <b>meublée</b> → <b>BIC</b>.</p>
+<h3>Micro-foncier ou réel</h3>
+<ul><li><b>Micro-foncier</b> : si les loyers bruts sont de <b>15 000 € ou moins</b>. On impose 70 % des loyers (abattement de 30 %).</li>
+<li><b>Réel</b> : obligatoire au-delà, ou sur option (engagement de <b>3 ans</b>). On déduit les vraies charges : gestion, travaux d’entretien, assurance, taxe foncière, intérêts d’emprunt. Pas les travaux de construction ou d’agrandissement.</li></ul>
+<div class="box ex"><b>Exemple</b>12 000 € de loyers en micro-foncier → imposable 12 000 × 70 % = <b class="r">8 400 €</b>, ajouté aux autres revenus.</div>
+<h3>Le déficit foncier</h3>
+<p>Au réel, si les charges dépassent les loyers, il y a un <b>déficit</b>. Il se retire du revenu global jusqu’à <b class="r">10 700 €</b> par an : c’est un outil pour baisser l’impôt. Le reste, et la part due aux intérêts d’emprunt, se reporte sur les loyers des <b>10 années suivantes</b>.</p>
+<h3>Les plus-values immobilières</h3>
+<p>Plus-value = prix de vente corrigé − prix d’achat corrigé. On peut augmenter le prix d’achat des frais d’achat (<b>forfait 7,5 %</b>) et des travaux (<b>forfait 15 %</b> si détenu plus de 5 ans).</p>
+<p>Taxe : <b>19 %</b> d’IR + <b>17,2 %</b> de PS, payée par le notaire. Plus on garde le bien, moins on paie : abattements à partir de la 6e année, exonération d’IR après <b>22 ans</b>, de PS après <b>30 ans</b>.</p>
+<p>Exonérées : la résidence principale, une vente de 15 000 € ou moins, une expropriation, une vente au logement social…</p>
+<div class="box trap"><b>Le piège</b>La résidence principale n’est jamais taxée à la revente. Une résidence secondaire, si.</div>`,
+q:[['18 000 € de loyers en location nue. Quel régime ?',['Le réel','Le micro-foncier','Le micro-BIC','Au choix'],0,'Au-delà de 15 000 €, le réel est obligatoire.'],
+['Un déficit foncier de 14 000 € (hors intérêts). Combien sur le revenu global cette année ?',['10 700 €','14 000 €','0 €','4 200 €'],0,'Plafond de 10 700 €. Les 3 300 € restants sont reportés sur les loyers des 10 ans suivants.'],
+['Revente d’un appartement gardé 25 ans (pas la résidence principale). Que doit-on ?',['Seulement des PS','19 % d’IR et des PS','Rien','Seulement de l’IR'],0,'Exonéré d’IR après 22 ans, mais les PS ne disparaissent qu’après 30 ans.']]},
+
+{t:'Le calcul (1) : du revenu au RNI',lead:'Avant d’appliquer le barème, on part des revenus de chaque catégorie et on descend, étape par étape, jusqu’au revenu net imposable.',
+h:`<p>Visualise un escalier qu’on descend :</p>
+<ol class="steps">
+<li><b>Revenus catégoriels bruts</b> : salaires, loyers, recettes…</li>
+<li>On retire les <b>frais et abattements de chaque catégorie</b> (10 % sur les salaires, 30 % en micro-foncier, 50 % en micro-BIC…) → <b>revenus catégoriels nets</b>.</li>
+<li>On les additionne → <b>RBG</b> (revenu brut global).</li>
+<li>On retire les <b>charges du revenu global</b> : versements sur un PER, pension alimentaire versée, déficit foncier, CSG déductible → <b>RNG</b> (revenu net global).</li>
+<li>On retire les <b>abattements spéciaux</b> (plus de 65 ans, enfant marié rattaché) → <b>RNI</b> (revenu net imposable).</li></ol>
+<div class="box ex"><b>Exemple</b>Un couple : salaires 60 000 € et 30 000 €, et 3 000 € versés sur un PER.<br>Salaires − 10 % : 54 000 + 27 000 = 81 000 € = RBG.<br>RBG − PER : 81 000 − 3 000 = <b class="r">78 000 € = RNI</b>.</div>
+<div class="box trap"><b>Le piège</b>Mélanger les deux types de charges. Les frais pro se retirent <b>avant</b> le RBG (ils appartiennent à la catégorie salaires). Le PER se retire <b>après</b> le RBG (il concerne le revenu global).</div>
+<p>Les revenus déjà taxés au PFU ou à un taux fixe (comme les plus-values immobilières) <b>n’entrent pas</b> dans le RBG.</p>
+<div class="box keep"><b>À retenir</b><ul><li>Catégoriel brut → net → RBG → RNG → RNI.</li><li>Frais pro avant le RBG, PER après.</li></ul></div>`,
+q:[['Les versements sur un PER se déduisent…',['du RBG pour obtenir le RNG','du salaire brut','de l’impôt brut','du quotient familial'],0,'C’est une charge du revenu global.'],
+['Salaires 40 000 €, micro-foncier 10 000 € de loyers. RBG ?',['43 000 €','50 000 €','36 000 €','45 000 €'],0,'40 000 − 10 % = 36 000 ; 10 000 − 30 % = 7 000 ; total 43 000 €.'],
+['Les dividendes taxés au PFU entrent-ils dans le RBG ?',['Non','Oui','Pour moitié','Seulement s’ils dépassent 1 000 €'],0,'Ils sont taxés à part, au taux forfaitaire.']]},
+
+{t:'Le calcul (2) : parts, barème, plafonnement, décote',lead:'On divise le RNI par le nombre de parts, on applique le barème à une part, puis on remultiplie. Deux corrections suivent : le plafonnement et la décote.',
+h:`<h3>Étape 1 : les parts</h3>
+<p>Seul : <b>1</b> part. Couple marié ou pacsé : <b>2</b>. Puis +0,5 pour le 1er enfant, +0,5 pour le 2e, <b>+1</b> à partir du 3e.</p>
+<h3>Étape 2 : le quotient familial et le barème</h3>
+<p>QF = RNI ÷ parts. On applique le barème à ce QF, tranche par tranche :</p>
+<div class="scroll"><table><thead><tr><th>Part du QF</th><th>Taux</th></tr></thead><tbody>
+<tr><td>jusqu’à 11 600 €</td><td class="num">0 %</td></tr><tr><td>de 11 600 € à 29 579 €</td><td class="num">11 %</td></tr><tr><td>de 29 579 € à 84 577 €</td><td class="num">30 %</td></tr><tr><td>de 84 577 € à 181 917 €</td><td class="num">41 %</td></tr><tr><td>au-delà de 181 917 €</td><td class="num">45 %</td></tr></tbody></table></div>
+<p>Puis on multiplie par le nombre de parts. Raccourci : si R/N tombe dans la tranche à 11 %, impôt = R × 0,11 − 1 276 × N ; à 30 % : R × 0,30 − 6 896,01 × N.</p>
+<p>La <b>TMI</b> est le taux de la tranche où tombe le QF. Elle dit combien rapporte 1 € de revenu en moins : avec une TMI de 30 %, 1 000 € de PER font économiser 300 €.</p>
+<div class="box trap"><b>Le piège</b>Croire qu’on paie 30 % sur tout son revenu quand on est « dans la tranche à 30 % ». Non : seule la partie au-dessus de 29 579 € est taxée à 30 %.</div>
+<h3>Étape 3 : le plafonnement du quotient familial</h3>
+<p>Les enfants font baisser l’impôt, mais pas sans limite : <b class="r">1 807 € maximum par demi-part</b>. On calcule l’impôt avec et sans les enfants ; si l’écart dépasse le plafond, on retient « impôt sans enfants − plafond ».</p>
+<div class="box ex"><b>Exemple du cours</b>Couple, 2 enfants (3 parts), RNI 81 000 €.<br>Avec 3 parts : QF 27 000 € → 81 000 × 0,11 − 1 276 × 3 = 5 082 €.<br>Sans les enfants (2 parts) : 81 000 × 0,30 − 6 896,01 × 2 = 10 508 €.<br>Écart 5 426 € &gt; plafond 2 × 1 807 = 3 614 €.<br>Impôt = 10 508 − 3 614 = <b class="r">6 894 €</b>.</div>
+<h3>Étape 4 : la décote</h3>
+<p>Pour les petits impôts : si l’impôt brut est sous 1 982 € (seul) ou 3 277 € (couple).</p>
+<p><b>Décote = 897 € (seul) ou 1 483 € (couple) − 45,25 % × impôt brut</b>, puis impôt = impôt brut − décote.</p>
+<div class="box ex"><b>Exemple</b>Célibataire, RNI 22 500 € : impôt brut = 22 500 × 0,11 − 1 276 = 1 199 €.<br>Décote = 897 − 0,4525 × 1 199 = 354 €. Impôt = 1 199 − 354 = <b class="r">845 €</b>.</div>
+<p>Entraîne-toi ensuite dans l’onglet <b>Simulateur IR</b> : change les chiffres et regarde chaque étape bouger.</p>`,
+q:[['Couple avec 3 enfants : combien de parts ?',['4','3,5','3','5'],0,'2 + 0,5 + 0,5 + 1 = 4.'],
+['Célibataire, RNI 20 000 €. Impôt brut ?',['924 €','2 200 €','1 276 €','0 €'],0,'QF 20 000 € (tranche 11 %) : 20 000 × 0,11 − 1 276 = 924 €.'],
+['Avec ces 924 €, quel impôt après décote ?',['445 €','924 €','479 €','0 €'],0,'Décote = 897 − 0,4525 × 924 = 479 €. Impôt = 924 − 479 = 445 €.']]},
+
+{t:'Réductions et crédits d’impôt',lead:'Dernière étape : certaines dépenses font baisser l’impôt calculé. Une réduction peut l’annuler ; un crédit peut même être remboursé.',
+h:`<p>La différence est importante pour un client qui paie peu d’impôt :</p>
+<ul><li><b>Réduction d’impôt</b> : elle baisse l’impôt jusqu’à 0, pas plus. Le surplus est perdu.</li>
+<li><b>Crédit d’impôt</b> : s’il dépasse l’impôt, le fisc <b>rembourse</b> la différence.</li></ul>
+<div class="box ex"><b>Exemple</b>Impôt de 300 €. Une réduction de 500 € → impôt 0 €, 200 € perdus. Un crédit de 500 € → impôt 0 € et <b class="r">200 € remboursés</b>.</div>
+<h3>Les réductions</h3>
+<ul><li>EHPAD : 25 % des frais, plafonnés à 10 000 € (max 2 500 €).</li>
+<li>Scolarité : 61 € (collège), 153 € (lycée), 183 € (études supérieures).</li>
+<li>Dons : 66 % (limite 20 % du revenu imposable) ; 75 % jusqu’à 2 000 € pour les associations d’aide aux personnes en difficulté.</li></ul>
+<h3>Les crédits</h3>
+<ul><li>Emploi à domicile (ménage, jardinage…) : 50 %, dépenses plafonnées à 12 000 €.</li>
+<li>Garde d’un enfant de moins de 6 ans : 50 %, plafonné à 3 500 € par enfant (soit 1 750 €).</li>
+<li>Cotisations syndicales : 66 %, dans la limite de 1 % des salaires.</li></ul>
+<div class="box keep"><b>À retenir</b><ul><li>Réduction = jamais remboursée. Crédit = remboursable.</li><li>Garde et emploi à domicile = crédits ; dons, scolarité, EHPAD = réductions.</li></ul></div>
+<p>Bravo, tu as vu tout le cours. Passe maintenant aux <b>Cartes</b> pour mémoriser, puis au <b>Quiz</b> et aux <b>Exercices</b>.</p>`,
+q:[['Un retraité non imposable emploie une aide ménagère. Il peut…',['être remboursé grâce au crédit d’impôt','ne rien récupérer','récupérer seulement l’année suivante','déduire la dépense de ses revenus'],0,'C’est un crédit : remboursable même sans impôt à payer.'],
+['Dons de 300 € à une association classique. Réduction ?',['198 €','225 €','300 €','99 €'],0,'66 % de 300 € = 198 €.'],
+['Frais de garde de 5 000 € pour un enfant de 3 ans. Crédit ?',['1 750 €','2 500 €','3 500 €','5 000 €'],0,'Dépenses plafonnées à 3 500 €, × 50 % = 1 750 €.']]}
+];
+let lDone=store.get('lessons',{}),li=store.get('lessonAt',0);if(li>=LESSONS.length)li=0;
+function drawToc(){$('lToc').innerHTML=LESSONS.map((l,i)=>`<button data-i="${i}" class="${i===li?'on':''} ${lDone[i]?'done':''}"><i>${lDone[i]?'✓':i+1}</i><span>${esc(l.t)}</span></button>`).join('');
+  const n=Object.keys(lDone).length;$('lStat').textContent=`${n} leçon${n>1?'s':''} terminée${n>1?'s':''} sur ${LESSONS.length}`;
+  $('lToc').querySelectorAll('button').forEach(b=>b.onclick=()=>{li=+b.dataset.i;drawLesson();window.scrollTo({top:0})})}
+function drawLesson(){const L=LESSONS[li];store.set('lessonAt',li);
+  const qq=L.q.map(q=>({q:q[0],o:shuffle(q[1].map((x,k)=>({x,ok:k===q[2]}))),e:q[3]}));
+  $('lBody').innerHTML=`<p class="muted" style="margin:0">Leçon ${li+1} sur ${LESSONS.length}</p><h2>${esc(L.t)}</h2><p class="lead">${esc(L.lead)}</p>${L.h}
+  <div class="chk"><h2>As-tu compris ?</h2><p class="muted">Réponds aux ${qq.length} questions pour valider la leçon.</p>${qq.map((q,j)=>`<div data-j="${j}"><h3 style="color:var(--ink);margin-top:18px">${j+1}. ${esc(q.q)}</h3><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o.x)}</button>`).join('')}</div><div class="fbq"></div></div>`).join('')}<p id="lRes" class="fb"></p></div>
+  <div class="lnav"><button id="lPrev" ${li?'':'disabled'}>← Leçon précédente</button><button class="main" id="lNext">${li+1<LESSONS.length?'Leçon suivante →':'Aller aux cartes →'}</button></div>`;
+  let good=0,ans=0;
+  $('lBody').querySelectorAll('.chk [data-j]').forEach(d=>{const q=qq[+d.dataset.j];let done=false;
+    d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(done)return;done=true;ans++;const o=q.o[+b.dataset.k];if(o.ok)good++;
+      d.querySelectorAll('.opts button').forEach(x=>{if(q.o[+x.dataset.k].ok)x.classList.add('good')});if(!o.ok)b.classList.add('bad');
+      d.querySelector('.fbq').innerHTML=`<div class="exp"><b>${o.ok?'Oui.':'Non.'}</b> ${esc(q.e)}</div>`;
+      if(ans===qq.length){const r=$('lRes');if(good===qq.length){lDone[li]=1;store.set('lessons',lDone);r.className='fb ok';r.textContent='Leçon validée ✓';drawToc()}
+        else{r.className='fb ko';r.textContent=`${good} / ${qq.length}. Relis la partie concernée, puis recharge la leçon (clique sur son titre) pour retenter.`}}})});
+  $('lPrev').onclick=()=>{if(li){li--;drawLesson();window.scrollTo({top:0})}};
+  $('lNext').onclick=()=>{if(li+1<LESSONS.length){li++;drawLesson();window.scrollTo({top:0})}else location.hash='#cartes'};
+  drawToc()}
+drawLesson();
 
 /* ---------- cartes ---------- */
 const themes=[...new Set(CARDS.map(c=>c[0]))];
